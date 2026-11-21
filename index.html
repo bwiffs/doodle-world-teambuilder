@@ -568,7 +568,8 @@ const basicMoves = [
     "Squeak", "Starbreaker", "Subterfuge", "Swagger Dance", "Swipe",
     "Tail Smack", "Tourniquet", "Trap", "Tri-Elemental Slash", "Wildcard",
     "Wrap", "Yarn Snare", "Elemental Claws", "Mood Swing", "Final Gambit",
-    "Loyalty", "Fortify", "Metachrosis", "Curious Beam", "Hit-n-Run"
+    "Loyalty", "Fortify", "Metachrosis", "Curious Beam", "Hit-n-Run", "Finger Paint",
+    "Paint Splatter"
 ];
 const mythicMoves = [
     "Attack Seal", "Louis Prayer", "Meteor Shower",
@@ -927,6 +928,7 @@ const doodleDefaultTraits = {
     Aerystal: 'Floaty',
     Atlun: 'Skyborn',
     Atsun: 'Skyborn',
+    Palmtry: 'Adipose',
 };
 
 const doodleAttunements = {
@@ -978,6 +980,7 @@ const doodleAttunements = {
     'Kinglith-A': { signatureItem: 'Kinglith Pyreblade', signatureTrait: 'Siegebreaker' },
     'Squonk-A': { signatureItem: 'Squonk Spectral Hand', signatureTrait: 'Breaking Point' },
     'Owol-A': { signatureItem: 'Owol Sword', signatureTrait: 'Mothers Resolve' },
+    'Palmtry-A': { signatureItem: 'Palmtry Hand', signatureTrait: 'Primer' },
     Bungo: { signatureTrait: 'Split' },
     Seamknight: { signatureTrait: 'Vigor' },
     Seamstress: { signatureTrait: 'Elegance' },
@@ -1052,7 +1055,7 @@ const heldItems = ['None', 'Acid Storm in a Bottle', 'Air Candy Cube', 'Air Taff
     'Plastic Fangs', 'Riptorvent Rune', 'Hollihare Wreath', 'Flower Crown', 'Potted Plant',
     'Aromaflora Rune', 'Boblop Wing', 'Siphon Egg', 'Fluppy Petal', 'Plague Mask',
     'Kinglith Pyreblade', 'Junipyro Berry', 'Kindled Heart', 'Vengeful Cape','Guardian Feather',
-    'Owol Blade', 'Squonk Spectral Hand',
+    'Owol Blade', 'Squonk Spectral Hand', 'Palmtry Hand'
 ];
 const traits = ['Sulfur Soul', 'Ancient Instinct', 'Atavism', 'Lunar Eclipse', 'Sealkeeper', 'Absorber', 'Accelerate', 'Acid Advance', 'Adaptive', 'Adipose', 'Air Current',
     'Alacrity', 'Almagest', 'Aloe Vera', 'Ambrosia', 'Amp It Up', 'Analytical', 'Annihilation',
@@ -1137,7 +1140,7 @@ const traits = ['Sulfur Soul', 'Ancient Instinct', 'Atavism', 'Lunar Eclipse', '
     'Slipstream', 'Survival Instinct', 'Dishonest', 'Flow State', 'Fortuna',
     'Salt Safeguard','Impalement','Fixation', 'Daybreak', 'Sunbask', 'Nightfall', 'Moonbask',
     'From the Ashes','Juicy','Ripening','Three Heads','Gatekeeper','Mothers Resolve','Breaking Point',
-    'Night Prowler','Mana Pool','Food Frenzy','Spirit Collector'
+    'Night Prowler','Mana Pool','Food Frenzy','Spirit Collector','Masterpiece','Primer',
 ];
 const defensiveTraits = Object.keys(traitEffects);
 
@@ -1188,6 +1191,8 @@ function doodleImage(name) {
 // One name/type pair per row; image URLs are generated centrally.
 const doodles = 
 `Obsibeak|Dark/Earth
+Palmtry|Basic
+Palmtry-A|Light/Basic
 Purrundle|Beast/Spirit
 Mishgumash|Food
 Waxancholy|Fire/Spirit
