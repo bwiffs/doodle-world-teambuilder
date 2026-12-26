@@ -407,3 +407,24 @@ const doodleForms = {
         "Snake": [85, 50, 105, 50, 105, 115]
     }
 };
+
+// Doodles that only come in one gender, or have none. Any Doodle not listed can be either.
+const doodleGenders = {
+    "Female": [
+        "Dameseal", "Kibara", "Kidere", "Lilivian", "Mourveil", "Mourveil-A", "Peakatrice-F", "Seamstress",
+        "Skadean", "Skadean-A", "Spectrowl", "Staligant-F"
+    ],
+    "Male": [
+        "Calamander", "Calamander-A", "Gobblegoo", "Moyai", "Nepteros", "Peakatrice-M", "Seacrion",
+        "Seamknight", "Staligant-M", "Vigimante", "Vigimante-A"
+    ],
+    "Genderless": [
+        "Aluminja", "Amalchem", "Arachniak", "Artifixie-Base", "Artifixie-Mech", "Bungo", "Celestian",
+        "Cherugard", "Endovul", "Exiled", "Exovul", "Gauntcier", "Gladilightor", "Glubbie",
+        "Goliage", "Gourmesal", "Hazination", "Infurnius", "Jestwirl", "Koriyu", "Kreindus", "Lacergen-Base",
+        "Lacergen-Earth", "Lacergen-Fire", "Lacergen-Ice", "Lacergen-Spark", "Maelzuri", "Mechanine",
+        "Metalytra", "Montor", "Morphiu-C", "Morphiu-G", "Morphiu-L", "Morphiu-O", "Morphiu-T", "Noxvul",
+        "Phantern", "Qilintel", "Reliconis", "Shroudal", "Sigilune", "Snoaster", "Stagine", "Taryonix",
+        "Tigrousel", "Uwursa", "Vuliable"
+    ]
+};

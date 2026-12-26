@@ -307,6 +307,8 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 @media(prefers-reduced-motion:reduce){.stat-bar span,.stat-card{animation:none;transition:none;}}
 .with-trait{font-size:11px;color:#bbb;margin-top:4px;}
 .dex-form{height:36px;padding:6px 10px;background:var(--input-bg);border:1px solid var(--input-border);color:inherit;font-size:14px;}
+.build-field>select:disabled{opacity:.7;cursor:default;}
+.tier-gender{position:absolute;inset:12px 0 0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;line-height:1;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;opacity:.45;pointer-events:none;}
 </style>
 </head>
 <body>
@@ -476,7 +478,7 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 const specialMoves = {"basic":[{"name":"Finger Paint","overrides":{"basic":2}}],"light":[{"name":"Sacred Lunge","overrides":{"dark":4}}],"mythic":[{"name":"Meteor Shower","overrides":{"beast":2}}],"food":[{"name":"Cocoa Cuddle","overrides":{"ice":2}}],"water":[{"name":"Rust","overrides":{"metal":2}}],"dark":[{"name":"Pale Moonlight","overrides":{"fire":2,"light":4}}],"poison":[{"name":"Food Poisoning","overrides":{"food":2}}],"fire":[{"name":"Boiling Point","overrides":{"water":1}},{"name":"Forest Fire","overrides":{"plant":4}}],"spark":[{"name":"Breakneck Blitz","overrides":{"earth":0.5}}],"mind":[{"name":"Psycho Crush","overrides":{"earth":2}},{"name":"Mental Exorcise","overrides":{"dark":0.5}}]};
 
 //  GLOBAL CONFIG – update once, applies everywhere
-const UPDATE_DATE = "Bunstrosity Update";
+const UPDATE_DATE = "Christmas Update";
 const CREDIT_TEXT = "Created by Bwiffs";
 
 //  DATA
@@ -2079,7 +2081,7 @@ function createExpandContent(doodle, index) {
       <label class="build-field"><span>Level</span><input type="number" class="level-input" min="1" max="100" value="${levelOf(doodle)}" /></label>
       <label class="build-field"><span>Stars</span><select class="stars-input">${[1,2,3,4,5,6].map(n => option(n, n, starsOf(doodle))).join('')}</select></label>
       <div class="build-field"><span>Item</span>${dropdown('held-item', doodle.heldItem || 'Held Item')}</div>
-      <label class="build-field"><span>Gender</span><select class="gender-input">${option('', 'Select Gender', doodle.gender || '')}${genders.map(g => option(g, g, doodle.gender)).join('')}</select></label>
+      <label class="build-field"><span>Gender</span><select class="gender-input"${lockedGender(doodle.name) ? ' disabled' : ''}>${lockedGender(doodle.name) ? option(genderOf(doodle), genderOf(doodle), genderOf(doodle)) : option('', 'Select Gender', genderOf(doodle)) + genders.map(g => option(g, g, genderOf(doodle))).join('')}</select></label>
       <div class="build-title">Moves</div>
       <div class="moves-container">${[0,1,2,3].map(i => dropdown('move', doodle.moves[i] || 'Select Move', ` data-move-index="${i}"`)).join('')}</div>
       <div class="build-title">Stats Bonus</div>
@@ -2925,8 +2927,14 @@ function resetOffensive() {
 // TIER LIST — independent of team and calculator storage.
 function initTierList() {
     const key = 'doodleTierListV1';
+    // Awakenings ranked separately by gender. They share one picture, so a letter tells them apart.
+    const splitByGender = {'Staligant-A':['Staligant-M-A','Staligant-F-A']};
+    const roster = doodles.flatMap(d => splitByGender[d.name]
+        ? splitByGender[d.name].map(name => ({...d,name,label:d.name,letter:name.slice(-3,-2)})) : [d]);
+    const entry = name => roster.find(d => d.name === name);
+    const runeOf = name => awakeningRunestones[entry(name)?.label || name];
     const defaults = () => ['S','A','B','C','D','F'].map((label,i) => ({id:'tier-'+i,label,color:['#ff5050','#ff9c32','#ffcf32','#efff38','#a2f237','#3ee86a'][i],cards:[]}));
-    const known = new Set(doodles.map(d => d.name));
+    const known = new Set(roster.map(d => d.name));
     let state = {title:'My Doodle Tier List',tiers:defaults()}, selected = null, dragged = null;
     let storageOK = true;
     try {
@@ -2935,7 +2943,7 @@ function initTierList() {
             const seen = new Set();
             state = {title:String(saved.title || 'My Doodle Tier List').slice(0,80),tiers:saved.tiers.map((t,i) => ({
                 id:'tier-'+i,label:String(t.label || 'Tier'),color:/^#[0-9a-f]{6}$/i.test(t.color)?t.color:'#cccccc',
-                cards:(Array.isArray(t.cards)?t.cards:[]).map(currentName).filter(n => known.has(n) && !seen.has(n) && seen.add(n))
+                cards:(Array.isArray(t.cards)?t.cards:[]).map(n => currentName(n)).flatMap(n => splitByGender[n] || [n]).filter(n => known.has(n) && !seen.has(n) && seen.add(n))
             }))};
         }
     } catch(e) { storageOK = false; }
@@ -3013,16 +3021,17 @@ function initTierList() {
         el.addEventListener('drop',e => {e.preventDefault();el.classList.remove('over');const token=e.target.closest('[data-doodle]');if(dragged)move(dragged,target,token?.dataset.doodle);dragged=null;});
     }
     function token(name) {
-        const d = doodles.find(d => d.name === name), b=document.createElement('button');
+        const d = roster.find(d => d.name === name), b=document.createElement('button');
         b.type='button';b.className='tier-token'+(name.endsWith('-A')?' awakening':'')+(selected===name?' selected':'');b.dataset.doodle=name;b.draggable=true;
-        b.setAttribute('aria-label','Select '+name);b.setAttribute('aria-pressed',String(selected===name));
+        b.setAttribute('aria-label','Select '+(d.letter?d.label+(d.letter==='M'?' Male':' Female'):name));b.setAttribute('aria-pressed',String(selected===name));
         const image=document.createElement('img');image.src=d.image;image.alt='';image.loading='lazy';image.draggable=false;
         image.onerror=()=>{image.alt=name;};
-        const label=document.createElement('span');label.className='tier-doodle-name';label.textContent=name;
+        const label=document.createElement('span');label.className='tier-doodle-name';label.textContent=d.label||name;
         const art=document.createElement('span');art.className='tier-art';art.append(image);
+        if(d.letter){const letter=document.createElement('span');letter.className='tier-gender';letter.textContent=d.letter;art.append(letter);}
         if(name.endsWith('-A')){
             b.style.setProperty('--awakening-color',typeColors[d.type.split('/')[0]]||'#b19cd9');
-            const rune=document.createElement('img');rune.className='tier-runestone';rune.src=awakeningRunestones[name];rune.alt='';rune.draggable=false;art.append(rune);
+            const rune=document.createElement('img');rune.className='tier-runestone';rune.src=runeOf(name);rune.alt='';rune.draggable=false;art.append(rune);
         }
         b.append(art,label);
         b.addEventListener('click',()=>{selected=selected===name?null:name;document.querySelectorAll('#tierlist .tier-token').forEach(el=>{const active=el.dataset.doodle===selected;el.classList.toggle('selected',active);el.setAttribute('aria-pressed',String(active));});status('');});
@@ -3046,10 +3055,10 @@ function initTierList() {
     }
     function renderPool() {
         const ranked = new Set(state.tiers.flatMap(t=>t.cards));
-        const remaining=doodles.filter(d=>!ranked.has(d.name));
+        const remaining=roster.filter(d=>!ranked.has(d.name));
         const query=byId('tier-search').value.trim().toLowerCase(),type=byId('tier-type').value;
         const onlyAwakenings=byId('tier-sort').value==='awakenings';
-        const filtered=remaining.filter(d=>d.name.toLowerCase().includes(query)&&(!type||d.type.split('/').includes(type))&&(!onlyAwakenings||d.name.endsWith('-A')))
+        const filtered=remaining.filter(d=>(d.name+' '+(d.label||'')).toLowerCase().includes(query)&&(!type||d.type.split('/').includes(type))&&(!onlyAwakenings||d.name.endsWith('-A')))
             .sort((a,b)=>Number(a.name.endsWith('-A'))-Number(b.name.endsWith('-A'))||a.name.localeCompare(b.name));
         const pool=byId('tier-pool');pool.replaceChildren();
         filtered.forEach(d=>pool.append(token(d.name)));
@@ -3079,7 +3088,7 @@ function initTierList() {
             });container.append(row);
         });byId('tier-add').disabled=state.tiers.length>=8;
     }
-    [...new Set(doodles.flatMap(d=>d.type.split('/')))].sort().forEach(type=>{const opt=document.createElement('option');opt.value=type;opt.textContent=type;byId('tier-type').append(opt);});
+    [...new Set(roster.flatMap(d=>d.type.split('/')))].sort().forEach(type=>{const opt=document.createElement('option');opt.value=type;opt.textContent=type;byId('tier-type').append(opt);});
     byId('tier-sort').addEventListener('change',renderPool);byId('tier-search').addEventListener('input',renderPool);byId('tier-type').addEventListener('change',renderPool);
     byId('tier-clear').onclick=()=>{if(confirm('Clear all rankings and reset tiers to their defaults?')){state.tiers=defaults();selected=null;save();settings();render();}};
     byId('tier-add').onclick=()=>{if(state.tiers.length<8){state.tiers.push({id:'tier-'+Date.now(),label:'New',color:'#cccccc',cards:[]});save();settings();render();}};
@@ -3097,7 +3106,7 @@ function initTierList() {
             const exportNames=state.tiers.flatMap(t=>t.cards).flatMap(name=>name.endsWith('-A')?[name,name+'-rune']:[name]);
             await Promise.all(exportNames.map(name=>new Promise(resolve=>{
                 const image=new Image();image.crossOrigin='anonymous';const timer=setTimeout(()=>resolve(),8000);
-                image.onload=()=>{clearTimeout(timer);images.set(name,image);resolve();};image.onerror=()=>{clearTimeout(timer);resolve();};image.src=name.endsWith('-rune')?awakeningRunestones[name.slice(0,-5)]:doodles.find(d=>d.name===name).image;
+                image.onload=()=>{clearTimeout(timer);images.set(name,image);resolve();};image.onerror=()=>{clearTimeout(timer);resolve();};image.src=name.endsWith('-rune')?runeOf(name.slice(0,-5)):roster.find(d=>d.name===name).image;
             })));
             let y=0;
             state.tiers.forEach((t,i)=>{
@@ -3105,11 +3114,12 @@ function initTierList() {
                 t.cards.forEach((name,j)=>{
                     const x=labelWidth+(j%10)*cellWidth,top=y+Math.floor(j/10)*cellHeight;
                     
-                    if(name.endsWith('-A')){ctx.save();const primary=doodles.find(d=>d.name===name).type.split('/')[0];const colorVar=typeColors[primary];const color=colorVar?.startsWith('var(')?getComputedStyle(document.documentElement).getPropertyValue(colorVar.slice(4,-1)).trim():colorVar;ctx.strokeStyle=color||'#b19cd9';ctx.shadowColor=color||'#b19cd9';ctx.shadowBlur=12;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+5,top+5,cellWidth-10,cellHeight-10,12);ctx.stroke();ctx.restore();}
+                    if(name.endsWith('-A')){ctx.save();const primary=roster.find(d=>d.name===name).type.split('/')[0];const colorVar=typeColors[primary];const color=colorVar?.startsWith('var(')?getComputedStyle(document.documentElement).getPropertyValue(colorVar.slice(4,-1)).trim():colorVar;ctx.strokeStyle=color||'#b19cd9';ctx.shadowColor=color||'#b19cd9';ctx.shadowBlur=12;ctx.lineWidth=3;ctx.beginPath();ctx.roundRect(x+5,top+5,cellWidth-10,cellHeight-10,12);ctx.stroke();ctx.restore();}
                     const image=images.get(name);if(image){const scale=Math.min(90/image.width,90/image.height);ctx.drawImage(image,x+(cellWidth-image.width*scale)/2,top+(cellHeight-image.height*scale)/2,image.width*scale,image.height*scale);}
+                    const letter=entry(name).letter;if(letter){ctx.save();ctx.globalAlpha=.45;ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=4;ctx.lineJoin='round';ctx.font='bold 64px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.strokeText(letter,x+cellWidth/2,top+cellHeight/2);ctx.fillText(letter,x+cellWidth/2,top+cellHeight/2);ctx.restore();}
                     const rune=images.get(name+'-rune');if(rune){
                         const scale=Math.min(26/rune.width,26/rune.height);
-                        const primary=doodles.find(d=>d.name===name).type.split('/')[0];
+                        const primary=roster.find(d=>d.name===name).type.split('/')[0];
                         const value=typeColors[primary];
                         const glow=value?.startsWith('var(')?getComputedStyle(document.documentElement).getPropertyValue(value.slice(4,-1)).trim():value;
                         ctx.save();ctx.shadowColor=glow||'#b19cd9';ctx.shadowBlur=8;
@@ -3459,6 +3469,10 @@ const statNames = ['Health', 'Attack', 'Defense', 'Magic Attack', 'Magic Defense
 const statShortNames = ['HP', 'Attack', 'Defense', 'M. Atk', 'M. Def', 'Speed'];
 const DEFAULT_LEVEL = 100, DEFAULT_STARS = 6;
 const genders = ['Male', 'Female'];
+// Some Doodles only come in one gender, or have none. That always wins over a saved choice.
+const genderLists = typeof doodleGenders === 'undefined' ? {} : doodleGenders;
+const lockedGender = name => Object.keys(genderLists).find(g => genderLists[g].includes(name)) || '';
+const genderOf = d => lockedGender(d.name) || d.gender || '';
 const clampLevel = value => Math.min(100, Math.max(1, Math.round(Number(value)) || 1));
 const levelOf = d => clampLevel(d.level ?? DEFAULT_LEVEL);
 const starsOf = d => d.stars ?? DEFAULT_STARS;
@@ -3546,7 +3560,7 @@ function renderStats(index) {
 
     // ----- Team codes: one extra line, which older codes don't have -----
     const baseFormatDoodleBlock = formatDoodleBlock;
-    formatDoodleBlock = d => baseFormatDoodleBlock(d) + `\nLevel: ${levelOf(d)} | Stars: ${starsOf(d)} | Gender: ${d.gender || 'None'}${formOf(d) ? ' | Form: ' + formOf(d) : ''}`;
+    formatDoodleBlock = d => baseFormatDoodleBlock(d) + `\nLevel: ${levelOf(d)} | Stars: ${starsOf(d)} | Gender: ${genderOf(d) || 'None'}${formOf(d) ? ' | Form: ' + formOf(d) : ''}`;
     const baseParseDoodleBlock = parseDoodleBlock;
     parseDoodleBlock = function(block) {
         const doodle = baseParseDoodleBlock(block);
