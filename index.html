@@ -3558,12 +3558,18 @@ function renderStats(index) {
     const baseUpdateDoodleData = updateDoodleData;
     updateDoodleData = function(index, ...rest) { baseUpdateDoodleData(index, ...rest); renderStats(index); };
 
-    // ----- Team codes: one extra line, which older codes don't have -----
+    // ----- Team codes: the form is part of the name, like Armaratus-Unveiled -----
     const baseFormatDoodleBlock = formatDoodleBlock;
-    formatDoodleBlock = d => baseFormatDoodleBlock(d) + `\nLevel: ${levelOf(d)} | Stars: ${starsOf(d)} | Gender: ${genderOf(d) || 'None'}${formOf(d) ? ' | Form: ' + formOf(d) : ''}`;
+    formatDoodleBlock = d => baseFormatDoodleBlock(formOf(d) ? { ...d, name: `${d.name}-${formOf(d)}` } : d);
     const baseParseDoodleBlock = parseDoodleBlock;
     parseDoodleBlock = function(block) {
-        const doodle = baseParseDoodleBlock(block);
+        let form = '';
+        const doodle = baseParseDoodleBlock(block.replace(/^(\s*)([^@\n]+?)-(\w+)(?=\s*@)/, (all, space, name, end) => {
+            form = formsOf(currentName(name)).find(f => f.toLowerCase() === end.toLowerCase()) || '';
+            return form ? space + name : all;
+        }));
+        if (doodle && form) doodle.form = form;
+        // Codes copied before this change kept these on their own line.
         const build = block.match(/^\s*Level: (\d+) \| Stars: ([1-6]) \| Gender: (\w+)(?: \| Form: (\w+))?/m);
         if (doodle && build) {
             doodle.level = clampLevel(build[1]);
