@@ -259,7 +259,7 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .dex-card:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 .dex-card img{width:84px;height:84px;object-fit:contain;}
 .dex-card strong{font-size:13px;overflow-wrap:anywhere;}
-.dex-card .type-badges{justify-content:center;margin:0;}
+.dex-card .type-badges{flex-direction:column;align-items:center;margin:0;}
 .dex-card .type-badge{font-size:10px;padding:2px 6px;}
 @media(max-width:1100px){.dex-detail{grid-template-columns:200px 1fr;}.dex-stats{grid-column:1/-1;}}
 @media(max-width:768px){.analysis-grid{grid-template-columns:1fr;}.dex-detail{grid-template-columns:1fr;}.dex-stats{grid-column:auto;}.dex-select{flex:1 1 100%;}.dex-select summary{max-width:none;}.dex-options,.dex-select.align-right .dex-options{left:0;right:auto;width:100%;max-width:none;}}
@@ -309,6 +309,25 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .dex-form{height:36px;padding:6px 10px;background:var(--input-bg);border:1px solid var(--input-border);color:inherit;font-size:14px;}
 .build-field>select:disabled{opacity:.7;cursor:default;}
 .tier-gender{position:absolute;inset:12px 0 0;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:bold;line-height:1;color:#fff;-webkit-text-stroke:4px #000;paint-order:stroke fill;opacity:.45;pointer-events:none;}
+.dex-speed-options{display:block;padding:14px;}
+.dex-speed-value{display:flex;justify-content:space-between;align-items:center;height:28px;font-size:15px;font-weight:bold;margin-bottom:6px;}
+@media(min-width:769px){.dex-options.dex-speed-options{width:300px;left:50%;transform:translateX(calc(-50% + var(--shift,0px)));}}
+.dex-speed-options input[type=range]{--thumb:22px;display:block;width:100%;height:28px;margin:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:none;touch-action:pan-y;}
+.dex-speed-options input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(#3b9dff,#3b9dff) 0/calc(var(--thumb)/2 + (100% - var(--thumb))*var(--fill,0)) 100% no-repeat #1b1b1b;}
+.dex-speed-options input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:var(--thumb);height:var(--thumb);margin-top:-6px;border:3px solid #3b9dff;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.5);}
+.dex-speed-options input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#1b1b1b;}
+.dex-speed-options input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:#3b9dff;}
+.dex-speed-options input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);height:var(--thumb);border:3px solid #3b9dff;border-radius:50%;background:#fff;}
+.dex-speed-options input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px;}
+/* Keep the page tall while sliding, so few results don't make it jump. */
+.dex-grid{align-content:start;}
+#doodledex:has(#dex-speed[open]) .dex-grid{min-height:100vh;}
+#dex-speed summary{min-width:134px;}
+#dex-speed-text,#dex-speed-type{height:28px;margin:0;padding:0 8px;border:1px solid transparent;border-radius:6px;font:inherit;color:inherit;}
+#dex-speed-text{background:none;cursor:text;margin-right:-8px;}
+#dex-speed-text:hover{background:var(--button-bg);}
+#dex-speed-type{width:64px;text-align:center;background:#1b1b1b;border-color:#3b9dff;outline:none;}
+#dex-speed-text[hidden],#dex-speed-type[hidden]{display:none;}
 </style>
 </head>
 <body>
@@ -444,6 +463,10 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
         </div></details>
         <details class="dex-select" id="dex-neutral"><summary>Not weak to</summary><div class="dex-options">
             <label class="dex-traits"><input type="checkbox" id="dex-traits-neutral" />Include Traits</label>
+        </div></details>
+        <details class="dex-select" id="dex-speed"><summary>Sort by Speed</summary><div class="dex-options dex-speed-options">
+            <div class="dex-speed-value"><span>Base Speed</span><button type="button" id="dex-speed-text" title="Click to type a Speed">Any</button><input type="text" inputmode="numeric" maxlength="3" id="dex-speed-type" aria-label="Type the lowest base Speed" hidden /></div>
+            <input type="range" id="dex-speed-min" min="0" max="150" step="any" value="0" aria-label="Lowest base Speed" />
         </div></details>
     </div>
     <div class="dex-detail" id="dex-detail" hidden></div>
@@ -3333,6 +3356,24 @@ const supportMoves = new Set([
         return options.find(trait => resists.every(t => damageTaken(doodle, trait, t) < 1) &&
             notWeak.every(t => damageTaken(doodle, trait, t) <= 1)) ?? null;
     }
+    // Speed filter: 0 is off. A Doodle that changes form counts at its fastest.
+    const minSpeed = () => Math.round(byId('dex-speed-min').value);
+    const fastestForms = new Map();
+    function fastest(doodle) {
+        if (fastestForms.has(doodle.name)) return fastestForms.get(doodle.name);
+        const forms = formsOf(doodle.name);
+        const best = (forms.length ? forms : ['']).map(form => ({ form, speed: baseStatsOf({ ...doodle, form })?.[5] ?? -1 }))
+            .reduce((a, b) => b.speed > a.speed ? b : a);
+        fastestForms.set(doodle.name, best);
+        return best;
+    }
+    function showSpeed() {
+        const slider = byId('dex-speed-min'), least = minSpeed();
+        slider.style.setProperty('--fill', slider.value / slider.max);
+        slider.setAttribute('aria-valuetext', least ? `${least} or above` : 'Any');
+        byId('dex-speed').querySelector('summary').textContent = least ? `Speed: ${least}+` : 'Sort by Speed';
+        byId('dex-speed-text').textContent = least ? `${least} or above` : 'Any';
+    }
     function setLabel(id, name, types) {
         const summary = byId(id).querySelector('summary');
         summary.textContent = summary.title = name + (types.length ? ': ' + types.map(titleCase).join(', ') : '');
@@ -3347,24 +3388,41 @@ const supportMoves = new Set([
         setLabel('dex-neutral', 'Not weak to', selected('dex-neutral'));
         // Two types is the most a Doodle can have.
         byId('dex-type').querySelectorAll('input').forEach(i => { i.disabled = types.length >= 2 && !i.checked; });
+        const least = minSpeed();
+        showSpeed();
         const matches = doodles.filter(d => {
             const own = d.type.toLowerCase().split('/');
             return d.name.toLowerCase().includes(term) && types.every(t => own.includes(t)) &&
-                !own.some(t => excluded.includes(t)) && matchingTrait(d) !== null;
+                !own.some(t => excluded.includes(t)) && (!least || fastest(d).speed >= least) && matchingTrait(d) !== null;
         });
+        if (least) matches.sort((a, b) => fastest(b).speed - fastest(a).speed);
         if (!matches.length) { byId('dex-grid').replaceChildren(make('span', 'none', 'No Doodles found')); return; }
-        byId('dex-grid').replaceChildren(...matches.map(d => {
-            const card = make('button', 'dex-card' + (d.name === selectedName ? ' selected' : ''));
-            card.type = 'button';
-            card.append(dexImage(d), make('strong', '', d.name), badgesFor(d));
-            card.addEventListener('click', () => {
-                selectedName = d.name;
-                byId('dex-grid').querySelectorAll('.selected').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-                renderDetail(d);
-            });
+        const cards = matches.map(d => {
+            const card = dexCard(d);
+            card.classList.toggle('selected', d.name === selectedName);
+            const src = least ? formImage({ ...d, form: fastest(d).form }) : d.image;
+            const img = card.querySelector('img');
+            if (img.getAttribute('src') !== src) img.src = src;
             return card;
-        }));
+        });
+        const now = byId('dex-grid').children;
+        if (now.length !== cards.length || cards.some((c, i) => c !== now[i])) byId('dex-grid').replaceChildren(...cards);
+    }
+    // Cards are made once and reused, so filtering stays quick while the slider moves.
+    const dexCards = new Map();
+    function dexCard(d) {
+        if (dexCards.has(d.name)) return dexCards.get(d.name);
+        const card = make('button', 'dex-card');
+        card.type = 'button';
+        card.append(dexImage(d), make('strong', '', d.name), badgesFor(d));
+        card.addEventListener('click', () => {
+            selectedName = d.name;
+            byId('dex-grid').querySelectorAll('.selected').forEach(c => c.classList.remove('selected'));
+            card.classList.add('selected');
+            renderDetail(d);
+        });
+        dexCards.set(d.name, card);
+        return card;
     }
     function renderDetail(doodle) {
         const root = byId('dex-detail');
@@ -3408,13 +3466,17 @@ const supportMoves = new Set([
         });
         const stats = make('div', 'dex-stats');
         const showStats = () => { stats.innerHTML = '<strong>Base stats</strong>' + baseStatsHtml(shown); };
-        let shown = { ...doodle, image: formImage(doodle) };
+        let shown = { ...doodle };
+        // With the Speed filter on, open the form that matched it.
+        if (minSpeed() && fastest(doodle).form) shown.form = fastest(doodle).form;
+        shown.image = formImage(shown);
         showStats();
         about.append(dexImage(shown), make('h2', '', doodle.name), badgesFor(doodle));
         if (formsOf(doodle.name).length) {
             const pick = make('select', 'dex-form');
             pick.setAttribute('aria-label', 'Form');
             pick.append(...formsOf(doodle.name).map(f => new Option(f, f)));
+            pick.value = formOf(shown);
             pick.addEventListener('change', () => {
                 shown = { ...doodle, form: pick.value };
                 shown.image = formImage(shown);
@@ -3446,6 +3508,47 @@ const supportMoves = new Set([
             byId(id).classList.toggle('align-right', byId(id).getBoundingClientRect().left + 290 > document.documentElement.clientWidth);
         });
     });
+    // The slider itself moves at once; the cards redraw at most once per frame, and only for a new number.
+    let speedFrame = 0, speedShown = 0;
+    byId('dex-speed-min').addEventListener('input', () => {
+        showSpeed();
+        if (minSpeed() === speedShown) return;
+        speedShown = minSpeed();
+        cancelAnimationFrame(speedFrame);
+        speedFrame = requestAnimationFrame(renderDex);
+    });
+    // Clicking the "or above" text swaps it for a box to type in.
+    const speedText = byId('dex-speed-text'), speedType = byId('dex-speed-type');
+    speedText.addEventListener('click', () => {
+        speedType.value = minSpeed() || '';
+        speedText.hidden = true;
+        speedType.hidden = false;
+        speedType.focus();
+        speedType.select();
+    });
+    speedType.addEventListener('input', () => {
+        speedType.value = speedType.value.replace(/\D/g, '');
+        // The slider keeps the number within its own range.
+        byId('dex-speed-min').value = Number(speedType.value);
+        byId('dex-speed-min').dispatchEvent(new Event('input'));
+    });
+    speedType.addEventListener('blur', () => { speedType.hidden = true; speedText.hidden = false; });
+    speedType.addEventListener('keydown', e => {
+        if (e.key !== 'Enter' && e.key !== 'Escape') return;
+        e.preventDefault();
+        speedType.blur();
+        speedText.focus();
+    });
+    // The box sits centered under its dropdown, moving over only if it would leave the window.
+    function placeSpeed() {
+        const box = byId('dex-speed').querySelector('.dex-options');
+        box.style.setProperty('--shift', '0px');
+        const { left, right } = box.getBoundingClientRect();
+        const over = Math.max(0, right - document.documentElement.clientWidth + 8);
+        box.style.setProperty('--shift', (left < 8 ? 8 - left : -over) + 'px');
+    }
+    byId('dex-speed').addEventListener('toggle', placeSpeed);
+    window.addEventListener('resize', () => { if (byId('dex-speed').open) placeSpeed(); });
     // Resists and Not weak to share one Include Traits setting.
     const traitBoxes = [byId('dex-traits'), byId('dex-traits-neutral')];
     traitBoxes.forEach(box => box.addEventListener('change', () => {
@@ -3458,7 +3561,10 @@ const supportMoves = new Set([
     });
     byId('dex-search').addEventListener('input', renderDex);
     // Render on open so the latest sprite list is used.
-    document.querySelector('[data-page="doodledex"]').addEventListener('click', renderDex);
+    document.querySelector('[data-page="doodledex"]').addEventListener('click', () => {
+        byId('dex-speed-min').max = Math.max(1, ...doodles.map(d => fastest(d).speed));
+        renderDex();
+    });
 })();
 
 // DOODLE STATS: the numbers live in doodle-stats.js. Without that file the page still works, just without stats.
@@ -3558,9 +3664,10 @@ function renderStats(index) {
     const baseUpdateDoodleData = updateDoodleData;
     updateDoodleData = function(index, ...rest) { baseUpdateDoodleData(index, ...rest); renderStats(index); };
 
-    // ----- Team codes: the form is part of the name, like Armaratus-Unveiled -----
+    // ----- Team codes: a changed form is part of the name, like Armaratus-Unveiled. The normal form
+    // keeps the plain name, which is also how Doodlepaste finds its picture. -----
     const baseFormatDoodleBlock = formatDoodleBlock;
-    formatDoodleBlock = d => baseFormatDoodleBlock(formOf(d) ? { ...d, name: `${d.name}-${formOf(d)}` } : d);
+    formatDoodleBlock = d => baseFormatDoodleBlock(formOf(d) !== (formsOf(d.name)[0] || '') ? { ...d, name: `${d.name}-${formOf(d)}` } : d);
     const baseParseDoodleBlock = parseDoodleBlock;
     parseDoodleBlock = function(block) {
         let form = '';
