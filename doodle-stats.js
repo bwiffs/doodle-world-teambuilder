@@ -1,7 +1,3 @@
-// STAT DATA for index.html. Upload this file next to index.html.
-// Every list is in this order: HP, Attack, Defense, Magic Attack, Magic Defense, Speed.
-
-// Add a Doodle here to give it stats. The name must match its name in index.html.
 const doodleBaseStats = {
     "Aborsa": [100, 113, 90, 60, 80, 50],
     "Abyssent": [98, 108, 78, 60, 90, 80],
@@ -358,8 +354,6 @@ const doodleBaseStats = {
     "Zeepringo": [73, 41, 83, 111, 107, 111],
     "Zerzura": [100, 65, 101, 108, 91, 85]
 };
-
-// What each piece of equipment adds to a Doodle's base stats.
 const equipmentStats = {
     // Helmets
     "Artificer's Beanie": [0, 7, 0, 7, 0, 7], 'Aviator Helmet': [0, 0, 10, 0, 3, 0], 'Bowlcut': [0, 0, 6, 0, 6, 6],
@@ -390,8 +384,6 @@ const equipmentStats = {
     'Tombstone': [5, 8, 5, 0, 0, 0], 'White Chocolate': [0, 0, 0, 0, 0, 10], 'Firework': [-5, 15, -5, 7, -5, 0],
     'Popcorn': [30, -15, 0, -15, 0, -15]
 };
-
-// Doodles that change form in battle. The first form is the normal one.
 const doodleForms = {
     "Armaratus": {
         "Veiled": [90, 60, 135, 82, 135, 10],
@@ -407,8 +399,6 @@ const doodleForms = {
         "Snake": [85, 50, 105, 50, 105, 115]
     }
 };
-
-// Doodles that only come in one gender, or have none. Any Doodle not listed can be either.
 const doodleGenders = {
     "Female": [
         "Dameseal", "Kibara", "Kidere", "Lilivian", "Mourveil", "Mourveil-A", "Peakatrice-F", "Seamstress",
