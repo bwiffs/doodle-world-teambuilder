@@ -961,6 +961,7 @@ const traitEffects = {
     Puffball: { damageReduction: { type: 'air', amount: .75 } },
     Skyborn: { immunity: 'air' },
     Spiteful: { invertChart: true },
+    'Three Heads': { neutral: true },
     Stormwater: { immunity: 'water' },
     Glutton: { immunity: 'food' },
     Tumble: { damageReduction: { type: 'melee', amount: .5 } },
@@ -1084,6 +1085,7 @@ const doodleDefaultTraits = {
     Wharklon: 'Adipose',
     Yumecani: 'Stormwater',
     Charpincho: 'Herbivore',
+    Cerberant: 'Three Heads',
 };
 
 const doodleAttunements = {
@@ -1739,6 +1741,8 @@ function getMoveType(moveName, trait = null, doodleName = null) {
 function applyTraitEffects(primary, secondary, trait, attackingType, effectiveness) {
     if (!trait || !traitEffects[trait]) return effectiveness;
     const effect = traitEffects[trait];
+    // Every hit takes a third of its HP, so weaknesses and resists don't matter.
+    if (effect.neutral) return effectiveness === 0 ? 0 : 1;
     if (effect.immunity) {
         if (effect.immunity === 'primary' && primary === attackingType) return 0;
         if (effect.immunity === attackingType) return 0;
@@ -3443,7 +3447,8 @@ const supportMoves = new Set([
             const changed = taken.map(t => ({ ...t, now: damageTaken(doodle, trait, t.type) })).filter(t => t.now !== t.value);
             if (!changed.length) return;
             const row = make('div', 'dex-row');
-            row.append(make('strong', '', 'With ' + trait), chips(changed.map(t => typeBadge(t.type, t.now ? multiplier(t.now) : ' immune'))));
+            if (traitEffects[trait].neutral) row.append(make('strong', '', 'With ' + trait), make('span', '', 'No weaknesses or resists'));
+            else row.append(make('strong', '', 'With ' + trait), chips(changed.map(t => typeBadge(t.type, t.now ? multiplier(t.now) : ' immune'))));
             info.append(row);
         });
         const add = make('button', 'control-btn', 'Add to Team');
