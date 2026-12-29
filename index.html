@@ -114,34 +114,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .dropdown-header .type-icon{margin-right:8px;}
 .move-dropdown .move-option .type-icon{width:16px;height:16px;left:10px;}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 @media (max-width:768px){.team-management,.doodle-creation{flex-direction:column;}
 .team-selector,.doodle-selector{flex-direction:column;}
 .doodle-sprite-container{flex-direction:column;text-align:center;}
@@ -156,9 +128,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .save-load-container{flex-direction:column;align-items:center;}
 .calculate-buttons{flex-direction:column;align-items:center;}
 
-
-
-
 }
 @media (max-width:600px){.summary-grid{grid-template-columns:1fr;}
 }
@@ -166,7 +135,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 }
     
 
-/* Tier list uses the same colors and square controls as the other tools. */
 .tier-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px;}
 .tier-toolbar input,.tier-toolbar select,.tier-settings input{background:var(--input-bg);border:1px solid var(--input-border);padding:10px;min-width:0;}
 .tier-toolbar input{flex:1;min-width:160px;}
@@ -193,7 +161,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .tier-empty{color:#bbb;font-size:13px;align-self:center;margin:10px;}
 @media(max-width:600px){.tier-label{width:55px;font-size:17px;}.tier-token{width:65px;min-height:80px;}.tier-token img{width:48px;height:48px;}.tier-cards{gap:5px;padding:6px;}.tier-toolbar select{flex:1;}.tier-pool{padding:8px;gap:5px;}}
 
-/* Simplified tier list layout. */
 .tier-toolbar #tier-search{flex:0 1 230px;width:230px;min-width:130px;}
 .tier-status:empty{display:none;}
 .tier-token{width:100%;min-height:125px;font-size:12px;padding:6px;}
@@ -206,7 +173,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .tier-row{min-height:145px;}
 @media(max-width:900px){.tier-pool{grid-template-columns:repeat(5,minmax(0,1fr));}.tier-cards{grid-template-columns:repeat(5,minmax(0,1fr));}}
 @media(max-width:480px){.tier-pool{grid-template-columns:repeat(3,minmax(0,1fr));}.tier-cards{grid-template-columns:repeat(3,minmax(0,1fr));}.tier-toolbar #tier-search{flex:1 1 100%;width:100%;}.tier-token img{height:85px;}.tier-token{min-height:110px;}}
-/* Doodle artwork and runestone badges. */
 .tier-token,.tier-token.selected{background:transparent;}
 .tier-art{position:relative;display:block;width:100%;height:112px;padding-top:12px;}
 .tier-art>img:not(.tier-runestone){width:100%;height:100px;object-fit:contain;}
@@ -221,7 +187,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 </style>
 <link rel="icon" type="image/png" href="data:image/png;base64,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" />
 <style>.attack-slot{min-width:0}.special-move-select{display:block;width:20%;margin:6px auto 0;padding:2px;font-size:13px;background:#fff;color:#000;border:1px solid #999;border-radius:0;box-shadow:none}.attack-slot label{display:block;font-size:12px;opacity:.75;margin-top:9px}.offensive-type-select{color:var(--text-color)}[hidden]{display:none!important}.special-move-select option{color:#000!important;background:#fff!important}.special-move-select:focus{color:#000;background:#fff;color-scheme:light}</style><style>.recommendations{margin-top:16px;border-top:1px solid var(--input-border);padding-top:10px}.recommendations summary{cursor:pointer;font-size:14px;font-weight:bold}.recommendation-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;max-height:480px;overflow-y:auto}.recommendation-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--input-border);align-items:center}.recommendation-row img{width:42px;height:42px;object-fit:contain;flex-shrink:0}.recommendation-row strong{font-size:13px}.recommendation-row small{display:block;font-size:11px;line-height:1.5;opacity:.8}.recommendation-row div{min-width:0;overflow-wrap:anywhere}</style><style>
-/* Team analysis + Dex */
 .team-analysis{background:var(--card-bg);padding:15px;margin-bottom:20px;}
 .analysis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
 .analysis-box{background:var(--input-bg);padding:12px;}
@@ -263,7 +228,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .dex-card .type-badge{font-size:10px;padding:2px 6px;}
 @media(max-width:1100px){.dex-detail{grid-template-columns:200px 1fr;}.dex-stats{grid-column:1/-1;}}
 @media(max-width:768px){.analysis-grid{grid-template-columns:1fr;}.dex-detail{grid-template-columns:1fr;}.dex-stats{grid-column:auto;}.dex-select{flex:1 1 100%;}.dex-select summary{max-width:none;}.dex-options,.dex-select.align-right .dex-options{left:0;right:auto;width:100%;max-width:none;}}
-/* Expanded Doodle: a narrower panel tucked under the card */
 .doodle-card{width:100%;max-width:1000px;margin:0 auto;background:none;padding:0;gap:0;box-shadow:none;}
 .card-face{position:relative;display:flex;flex-direction:column;gap:15px;padding:15px;background:var(--card-bg);box-shadow:0 4px 12px rgba(0,0,0,.6);}
 .expand-section{width:calc(100% - 30px);margin:0 auto;padding:28px 16px 14px;}
@@ -275,10 +239,8 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .build-title{font-weight:bold;text-align:center;margin:10px 0 5px;}
 .build-editor .moves-container,.build-editor .stats-container,.build-editor .equipment-container{gap:5px;margin-bottom:0;}
 .build-editor .equipment-container{grid-template-columns:repeat(3,1fr);}
-/* Curved corners, matching the hover preview */
 .doodle-card,.card-face,.dex-card,.dex-detail{border-radius:14px;}
 .expand-section{border-radius:0 0 14px 14px;}
-/* Stat bars */
 .stat-row{display:grid;grid-template-columns:100px 28px 30px 1fr 36px 32px;gap:8px;align-items:center;padding:2px 6px;border-radius:8px;transition:background-color 160ms;}
 .stat-row:hover{background:#ffffff14;}
 .stat-row>:not(:first-child):not(.stat-bar){text-align:right;font-variant-numeric:tabular-nums;}
@@ -288,7 +250,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 @keyframes bar-grow{from{transform:scaleX(0);}to{transform:scaleX(1);}}
 .stat-up{color:#6fdc8c;}
 .stat-down{color:#ff8080;}
-/* Hover preview */
 .stat-card{position:fixed;z-index:2000;width:240px;padding:12px 14px;background:#1b1b1b;border:1px solid var(--section-border);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.55);font-size:13px;pointer-events:none;animation:card-in 160ms cubic-bezier(.2,.8,.2,1);}
 .stat-card[hidden]{display:none;}
 @keyframes card-in{from{opacity:0;transform:translateY(4px) scale(.97);}to{opacity:1;transform:none;}}
@@ -319,7 +280,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 .dex-speed-options input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:#3b9dff;}
 .dex-speed-options input[type=range]::-moz-range-thumb{box-sizing:border-box;width:var(--thumb);height:var(--thumb);border:3px solid #3b9dff;border-radius:50%;background:#fff;}
 .dex-speed-options input[type=range]:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:8px;}
-/* Keep the page tall while sliding, so few results don't make it jump. */
 .dex-grid{align-content:start;}
 #doodledex:has(#dex-speed[open]) .dex-grid{min-height:100vh;}
 #dex-speed summary{min-width:134px;}
@@ -344,7 +304,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 
     <div class="main-container">
 
-<!-- ========== TEAMBUILDER ========== -->
 <div class="page active" id="teambuilder">
     <div class="header"><h1>Doodle World Teambuilder</h1></div>
 
@@ -385,7 +344,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
     </div>
 </div>
 
-<!-- ========== DEFENSIVE ========== -->
 <div class="page" id="defensive">
     <div class="header"><h1>Defensive Type Calculator</h1></div>
 
@@ -414,7 +372,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
     </div>
 </div>
 
-<!-- ========== OFFENSIVE ========== -->
 <div class="page" id="offensive">
     <div class="header"><h1>Offensive Type Coverage Calculator</h1></div>
 
@@ -449,9 +406,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
     </div>
 </div>
 
-
-
-<!-- ========== DEX ========== -->
 <div class="page" id="doodledex">
     <div class="header"><h1>Dex</h1></div>
     <div class="dex-toolbar">
@@ -474,7 +428,6 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
     <div class="footer"><div class="credits"></div><div class="update-info"></div></div>
 </div>
 
-<!-- ========== TIER LIST ========== -->
 <div class="page" id="tierlist">
     <div class="header"><h1>Tierlist Maker</h1></div>
     <div class="tier-toolbar"><button class="control-btn" id="tier-screenshot">Screenshot</button>
@@ -500,11 +453,8 @@ body{background-color:var(--bg-color);margin:0;padding:0;min-height:100vh;}
 <script>
 const specialMoves = {"basic":[{"name":"Finger Paint","overrides":{"basic":2}}],"light":[{"name":"Sacred Lunge","overrides":{"dark":4}}],"mythic":[{"name":"Meteor Shower","overrides":{"beast":2}}],"food":[{"name":"Cocoa Cuddle","overrides":{"ice":2}}],"water":[{"name":"Rust","overrides":{"metal":2}}],"dark":[{"name":"Pale Moonlight","overrides":{"fire":2,"light":4}}],"poison":[{"name":"Food Poisoning","overrides":{"food":2}}],"fire":[{"name":"Boiling Point","overrides":{"water":1}},{"name":"Forest Fire","overrides":{"plant":4}}],"spark":[{"name":"Breakneck Blitz","overrides":{"earth":0.5}}],"mind":[{"name":"Psycho Crush","overrides":{"earth":2}},{"name":"Mental Exorcise","overrides":{"dark":0.5}}]};
 
-//  GLOBAL CONFIG – update once, applies everywhere
 const UPDATE_DATE = "Christmas Update";
 const CREDIT_TEXT = "Created by Bwiffs";
-
-//  DATA
 
 const typeColors = {
     Mythic: 'var(--mythic-color)',
@@ -552,7 +502,6 @@ const typeIcons = {
     Basic: 'Logos/basic.webp'
 };
 
-// ---------- defensive type chart ----------
 const defensiveTypeChart = {
     basic: { basic: 1, fire: 1, water: 1, plant: 1, spark: 1, beast: 1, air: 1, insect: 1, earth: 1,
         mind: 1, melee: 2, food: 1, light: 1, crystal: 1, metal: 1, spirit: 0, ice: 1, dark: 1, poison: 1,
@@ -616,7 +565,6 @@ const defensiveTypeChart = {
         mythic: 2 }
 };
 
-// ---------- offensive type chart ----------
 const offensiveTypeChart = {
     basic: { basic: 1, fire: 1, water: 1, plant: 1, spark: 1, beast: 1, air: 1, insect: 1, earth: 1,
         mind: 1, melee: 1, food: 1, light: 1, crystal: 1, metal: .5, spirit: 0, ice: 1, dark: 1, poison: 1,
@@ -682,7 +630,6 @@ const offensiveTypeChart = {
 
 const allTypes = Object.keys(defensiveTypeChart);
 
-// ---------- move lists ----------
 const basicMoves = [
     "Allure", "Armor Break", "Armor Up", "Bark", "Blowup Blast",
     "Body Slam", "Boom Boom", "Boring Show", "Calming Melody",
@@ -935,7 +882,6 @@ function populateMoveTypeMap() {
     poisonMoves.forEach(m => moveTypeMap[m] = 'poison');
 }
 
-// ---------- trait data ----------
 const traitEffects = {
     'Lunar Eclipse': { damageReduction: { type: 'light', amount: .5 } },
     'Poison Absorb': { immunity: 'poison' },
@@ -1306,18 +1252,15 @@ const traits = ['Overstuffed', 'Firefighter', 'Sulfur Soul', 'Ancient Instinct',
 ];
 const defensiveTraits = Object.keys(traitEffects);
 
-// Filenames checked against the DoodlePaste repository.
 const embeddedDoodles={};
 const awakeningRunestones={"Archopos-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Archopos_Rune.webp","Aromaflora-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Aromaflora_Rune.webp","Bionotic-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Bionotic_Rune.webp","Boblop-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Boblop_Feather.webp","Bubbull-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Bubbull_Rune.webp","Cacmeow-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Cacmeow_Rune.webp","Calamander-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Calamander_Candy.webp","Cerebopod-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Cerebopod_Rune.webp","Corrolizard-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Corrolizard_Rune.webp","Cragildae-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Cragildae_Rune.webp","Cryotera-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Cryotera_Rune.webp","Daeferno-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Daeferno_Rune.webp","Exoskelis-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Exoskelis_Shard.webp","Fancyoon-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Fancyoon_Boa.webp","Fluppy-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Fluppy_Petal.webp","Groato-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Groato_Rune.webp","Grufflin-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Grufflin_Rune.webp","Hangryphus-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Hangryphus_Pie.webp","Hattrix-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Hattrix_Rune.webp","Hollihare-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Hollihare_Wreath.webp","Hypnotl-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Hypnotl_Antigen.webp","Jellupy-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Jellupy_Whisk.webp","Jinglark-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Jinglark_Present.webp","Junipyro-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Junipyro_Berry.webp","Kinglith-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Kinglith_Pyreblade.webp","Libelagua-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Libelagua_Rune.webp","Lumiline-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Lumiline_Rune.webp","Malotrick-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Malotrick_Rune.webp","Maskomedy-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Maskomedy_Rune.webp","Mawthra-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Mawthra_Rune.webp","Mourveil-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Mourveil_Rune.webp","Nyanto-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Nyanto_Rune.webp","Ostigon-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Ostigon_Collar.webp","Owol-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Owol_Sword.webp","Partybug-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Partybug_Rune.webp","Riptorvent-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Riptorvent_Rune.webp","Skadean-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Skadean_Rune.webp","Snowclowne-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Snowclowne_Silly_Cone.webp","Somberock-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Somberock_Rune.webp","Squonk-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Squonk_Spectral_Hand.webp","Staligant-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Staligant_Rune.webp","Suomous-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Suomous_Rune.webp","Theaterror-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Theaterror_Rune.webp","Thornet-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Thornet_Rune.webp","Tufflaze-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Tufflaze_Rune.webp","Tulenna-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Tulenna_Rune.webp","Umaisho-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Umaisho_Matcha.webp","Vermorph-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Vermorph_Goggles.webp","Vigimante-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Vigimante_Rune.webp","Voltenchant-A":"https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Runestones/Voltenchant_Rune.webp"};
 const doodleImageBase = 'https://raw.githubusercontent.com/bwiffs/doodlepaste/main/Doodles/';
-// Old spellings that may still be in saved teams, tier lists and team codes.
 const renamedDoodles = { 'Banautalis': 'Banautilus', 'Feracoalt': 'Feracoatl', 'Lurkilid': 'Lurkelid', 'Scheemeesh': 'Schemeesh', 'Peaktrice-F': 'Peakatrice-F', 'Peaktrice-M': 'Peakatrice-M' };
 const renamedTraits = { 'Become The Light': 'Ceasing Light', Visicous: 'Vicious' };
 const currentTrait = trait => renamedTraits[trait] || trait;
 const currentName = name => renamedDoodles[name] || name;
 const imageFiles = {"Lilivian":"Lilvian_1.webp","Emperoflame":"Leoperor_1.webp","Snowclowne":"Snowclone_1.webp","Onirijyn":"Onirijyn1.webp"};
 
-// Match uploaded filenames instead of assuming every sprite is a WebP.
 const repositorySprites = new Map();
 const assetKey = value => value.toLowerCase().replace(/[^a-z0-9]/g,'');
 function indexRepositoryAssets(entries) {
@@ -1345,7 +1288,7 @@ async function refreshRepositoryAssets() {
         const data=await response.json();if(!Array.isArray(data.tree))return;
         indexRepositoryAssets(data.tree);
         doodles.forEach(d=>{d.image=doodleImage(d.name);});
-    } catch(e) { /* The bundled filename index remains available offline or when rate limited. */ }
+    } catch(e) {}
 }
 
 function doodleImage(name) {
@@ -1355,7 +1298,6 @@ function doodleImage(name) {
     const filename = imageFiles[name] || name.replace(/(.+)-A$/i, 'A-$1') + '_1.webp';
     return repositorySprites.get(assetKey(filename.replace(/\.[^.]+$/,''))) || doodleImageBase + encodeURIComponent(filename);
 }
-// One name/type pair per row; image URLs are generated centrally.
 const doodles = 
 `Monumyst|Ice
 Festireutes|Plant/Basic
@@ -1715,14 +1657,10 @@ Zerzura|Water/Air`.split('\n').map(row => {
     return { name, type, image: doodleImage(name) };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
-//  STATE
-
 const MAX_TEAMS = 5;
 let teams = [];
 let currentTeamIndex = -1;
 let defensiveDoodleCount = 1;
-
-//  HELPERS
 
 function getMoveType(moveName, trait = null, doodleName = null) {
     if (!moveName) return null;
@@ -1741,7 +1679,6 @@ function getMoveType(moveName, trait = null, doodleName = null) {
 function applyTraitEffects(primary, secondary, trait, attackingType, effectiveness) {
     if (!trait || !traitEffects[trait]) return effectiveness;
     const effect = traitEffects[trait];
-    // Every hit takes a third of its HP, so weaknesses and resists don't matter.
     if (effect.neutral) return effectiveness === 0 ? 0 : 1;
     if (effect.immunity) {
         if (effect.immunity === 'primary' && primary === attackingType) return 0;
@@ -1769,14 +1706,10 @@ function applyTraitEffects(primary, secondary, trait, attackingType, effectivene
     return effectiveness;
 }
 
-//  GLOBAL FOOTER UPDATER
-
 function updateAllFooters() {
     document.querySelectorAll('.credits').forEach(el => { el.textContent = CREDIT_TEXT; });
     document.querySelectorAll('.update-info').forEach(el => { el.textContent = 'Updated: ' + UPDATE_DATE; });
 }
-
-//  TEAMBUILDER
 
 function initTeambuilder() {
     populateDoodleDropdown();
@@ -2237,7 +2170,6 @@ function setupGenericDropdown(doodleIndex, kind, items, placeholder, isStat = fa
         opt.textContent = item;
         opt.dataset.value = item;
         opt.addEventListener('click', function() {
-            // Empty equipment boxes show their slot name, so the three can be told apart.
             const emptySlot = item === 'None' && ['helmet', 'amulet', 'artifact'].includes(kind);
             header.querySelector('span:first-child').textContent = emptySlot ? placeholder : item;
             list.classList.remove('active');
@@ -2328,7 +2260,6 @@ function exportDoodleToText(index) {
     alert('Doodle text copied!');
 }
 
-// ----- Format a single doodle as a clean multi-line block (NO leading spaces) -----
 function formatDoodleBlock(d) {
     const held = d.heldItem || 'None';
     const trait = d.trait || 'None';
@@ -2337,17 +2268,15 @@ function formatDoodleBlock(d) {
     const artifact = d.equipment.artifact || 'None';
     const statsStr = d.stats.filter(s => s).length ? d.stats.filter(s => s).join(', ') : 'None';
     const moveLines = d.moves.map(m => `- ${m || 'None'}`);
-    // No leading spaces on any line – template literal starts at column 0 for each line
     return [
         `${d.name} @ ${held}`,
         `Trait: ${trait}`,
-        `${helmet}, ${amulet}, ${artifact}`,
+        `Equips: ${helmet}, ${amulet}, ${artifact}`,
         statsStr,
         ...moveLines
     ].join('\n');
 }
 
-// ----- Parse a single doodle block (handles clean format) -----
 function parseDoodleBlock(block) {
     const lines = block.split('\n').map(l => l.trim()).filter(l => l);
     if (!lines.length) return null;
@@ -2373,7 +2302,7 @@ function parseDoodleBlock(block) {
         amulet = 'None',
         artifact = 'None';
     if (lines[idx] && lines[idx].includes(',')) {
-        const parts = lines[idx].split(',').map(p => p.trim());
+        const parts = lines[idx].replace(/^(Equips|Equipment):\s*/i, '').split(',').map(p => p.trim());
         helmet = parts[0] || 'None';
         amulet = parts[1] || 'None';
         artifact = parts[2] || 'None';
@@ -2415,8 +2344,6 @@ function parseDoodleBlock(block) {
     };
 }
 
-//  COPY TEAM CODE (clean multi-line format, no extra spaces)
-
 function copyTeamCode() {
     if (currentTeamIndex === -1 || currentTeamIndex >= teams.length) return;
     const team = teams[currentTeamIndex];
@@ -2432,8 +2359,6 @@ function copyTeamCode() {
     });
     alert('Team code copied!');
 }
-
-//  IMPORT TEAM CODE (clean multi-line format)
 
 function importTeamCode() {
     const raw = prompt('Paste team code (multi-line format):');
@@ -2469,8 +2394,6 @@ function importTeamCode() {
     }
 }
 
-//  IMPORT FROM TEXT (single doodle, clean format)
-
 function importFromText() {
     const raw = prompt('Paste Doodle text (multi-line format):');
     if (!raw) return;
@@ -2485,7 +2408,6 @@ function importFromText() {
     alert(`Imported ${parsed.name}!`);
 }
 
-// Old move names that may still be in saved teams.
 const renamedMoves = { 'Consume': 'Consume Treasure', 'Treasure Curse': 'Consume Treasure' };
 function loadTeam(index) {
     if (index < 0 || index >= teams.length) return;
@@ -2506,8 +2428,6 @@ function saveToStorage() {
     localStorage.setItem('doodleTeams', JSON.stringify(teams));
     localStorage.setItem('currentTeamIndex', currentTeamIndex);
 }
-
-//  DEFENSIVE CALCULATOR
 
 function initDefensive() {
     document.getElementById('add-defensive').addEventListener('click', addDefensiveDoodle);
@@ -2793,9 +2713,6 @@ function loadDefensiveDoodles(data) {
     alert('Defensive team loaded');
 }
 
-//  OFFENSIVE CALCULATOR
-
-// Rank by number of coverage gaps addressed; resolve ties by name.
 function rankStabRecommendations(targets, includeTraits = false) {
     return doodles.map(doodle => {
         const stab = [...new Set(doodle.type.toLowerCase().split('/'))];
@@ -2809,13 +2726,11 @@ function renderRecommendations(id, entries) {
     renderOffensiveResults(id, entries.slice(0,12).map(entry => entry.trait ? {...entry.doodle, withTrait:entry.trait} : entry.doodle));
 }
 
-// Most weaknesses covered first, then most gaps, then immunities over resistances.
 const compareCover = (a,b) => b.urgent-a.urgent || b.score-a.score || b.immune-a.immune;
 
 function rankDefensiveRecommendations(gaps, weaknesses = {}) {
     return doodles.map(doodle => {
         const [primary,secondary] = doodle.type.toLowerCase().split('/');
-        // Try each defensive trait it can have, and keep the one that covers the most.
         return ['', ...[doodleDefaultTraits[doodle.name] || []].flat()].filter(trait => !trait || traitEffects[trait]).map(trait => {
             const effOn = type => applyTraitEffects(primary, secondary, trait, type, defensiveTypeChart[primary][type] * (secondary ? defensiveTypeChart[secondary][type] : 1));
             const covered = gaps.filter(type => effOn(type) < 1);
@@ -2881,8 +2796,6 @@ function calculateOffensive() {
     updateOffensiveRecommendations([...results.notVeryEffective,...results.noEffect],includeTraits,types.length>0);
 }
 
-// A Doodle has one trait at a time, so check the whole set of attacks against each trait
-// it could have, and use the trait that holds up best.
 function bestOffensiveEff(attacks, doodle, includeTraits) {
     const possible = includeTraits ? [doodleDefaultTraits[doodle.name] || ''].flat() : [''];
     return Math.min(...possible.map(trait =>
@@ -2951,11 +2864,8 @@ function resetOffensive() {
         .getElementById(id).innerHTML = '<span class="none">None</span>');
 }
 
-
-// TIER LIST — independent of team and calculator storage.
 function initTierList() {
     const key = 'doodleTierListV1';
-    // Awakenings ranked separately by gender. They share one picture, so a letter tells them apart.
     const splitByGender = {'Staligant-A':['Staligant-M-A','Staligant-F-A']};
     const roster = doodles.flatMap(d => splitByGender[d.name]
         ? splitByGender[d.name].map(name => ({...d,name,label:d.name,letter:name.slice(-3,-2)})) : [d]);
@@ -2990,7 +2900,6 @@ function initTierList() {
         if (tier) {const index = tier.cards.indexOf(before);tier.cards.splice(index < 0 ? tier.cards.length : index,0,name);}
         selected=null;save();render();
     }
-    // Keep scrolling while a Doodle is held near a viewport edge.
     let dragScrollFrame = null, dragScrollSpeed = 0, dragScrollTime = 0;
     function stopDragScroll() {
         if (dragScrollFrame !== null) cancelAnimationFrame(dragScrollFrame);
@@ -3016,8 +2925,6 @@ function initTierList() {
         if (!dragScrollSpeed) stopDragScroll();
         else if (dragScrollFrame === null) dragScrollFrame = requestAnimationFrame(tickDragScroll);
     });
-    // Click selection uses normal browser scrolling. During a drag, apply
-    // delivered wheel events explicitly without moving or clearing the Doodle.
     document.addEventListener('wheel', e => {
         if (!dragged || e.ctrlKey) return;
         stopDragScroll();
@@ -3070,8 +2977,6 @@ function initTierList() {
             dragPreview.removeAttribute('loading');dragPreview.alt='';
             dragPreview.style.cssText='position:fixed;width:110px;height:110px;object-fit:contain;pointer-events:none;z-index:2147483647;opacity:1;';
             document.body.append(dragPreview);positionDragPreview(e);
-            // Keep the custom preview alive for the entire drag, rather than
-            // relying on a browser snapshot of an image that has not decoded yet.
             const blank=document.createElement('canvas');blank.width=1;blank.height=1;
             blank.style.cssText='position:fixed;left:0;top:0;pointer-events:none;';
             document.body.append(blank);e.dataTransfer.setDragImage(blank,0,0);
@@ -3165,8 +3070,6 @@ function initTierList() {
     status(storageOK?'':'Browser storage is unavailable. Rankings will last for this visit.');
 }
 
-//  NAVIGATION
-
 document.querySelectorAll('.nav-button').forEach(btn => {
     btn.addEventListener('click', function() {
         document.querySelectorAll('.nav-button').forEach(b => b.classList.remove('active'));
@@ -3177,8 +3080,6 @@ document.querySelectorAll('.nav-button').forEach(btn => {
         setTimeout(updateAllFooters, 50);
     });
 });
-
-//  BOOT
 
 document.addEventListener('DOMContentLoaded', async function() {
     await refreshRepositoryAssets();
@@ -3192,60 +3093,36 @@ document.addEventListener('DOMContentLoaded', async function() {
 
 <script src="doodle-stats.js"></script>
 <script>
-// TEAM ANALYSIS + DEX: reuses the type charts and trait rules above.
-
-// Support moves deal no damage, so they never count as type coverage.
-// When you add a new Support move to the move lists, add its name here too.
 const supportMoves = new Set([
-    // Basic
     "Allure", "Armor Break", "Armor Up", "Bark", "Boring Show", "Calming Melody", "Center of Attention", "Coil",
     "Combo Support", "Crit Up", "Crocodile Tears", "Cutesy Glare", "Do Nothing", "Entertain", "Focus", "Harden",
     "Haste", "Heal", "Hide", "Howl", "Hype Up", "Jolly Dance", "Mock Charge", "Panhandle", "Party!", "Patchwork",
     "Preparation", "Protect", "Relief", "Sad Zone", "Scapegoat", "Scram", "Screech", "Smokescreen", "Squeak",
     "Swagger Dance", "Tourniquet", "Trap", "Wildcard", "Yarn Snare", "Fortify", "Metachrosis",
-    // Mythic
     "Attack Seal", "Louis Prayer", "Reverse Singularity", "The World", "Astral Vision",
-    // Fire
     "Hot Spring", "Burning Orb", "Flame Shield", "Inflame", "High Degree Bake",
-    // Water
     "Pressure Build", "Aquagel", "Bubble Shield", "Croak", "Rainmaker", "Rapid Current", "Storm Heal", "Swamp", "Undertow Drift",
-    // Plant
     "Armillaria", "Barb Barrier", "Barkskin", "Compost", "Entangling Vines", "Life Roots", "Nature's Guardian",
     "Paralysis Spores", "Parasitic Seeds", "Rage Spores", "Sleep Spores", "Gardentend", "Bunny Distraction",
     "Hiding Pumpkin", "Triple Threat",
-    // Spark
     "Energized", "Pylons", "Shock Therapy", "Taser", "Thunder Drum", "Jumpstart",
-    // Beast
     "Berserk", "Call of the Wild", "Primal Rage", "War Cry",
-    // Air
     "Balloon Boost", "Eagle Eye", "Shifting Winds", "Sylphid",
-    // Insect
     "Bee Summon", "Insect Instinct", "Skitter", "Swaddle", "Web", "Metamorphosis",
-    // Earth
     "Mend", "Sandstorm", "Sedimentary Defense", "Shale",
-    // Mind
     "Agitate", "Compose", "Enlightenment", "Forced Repetition", "Harmony", "Magical Shield", "Meditation",
     "Mind Empowerment", "Quick Thinking", "Rest", "Sleep n' Steal", "Trade", "Trait Exchange", "Wide Shield",
-    // Melee
     "Adrenaline", "Challenge", "Drill Sergeant", "Ready to Fight", "Swift Shield", "Toughen",
-    // Food
     "Cake Walk", "Chocolate Rain", "Create Jelly", "Empty Calories", "Fatten Up", "Feast", "Seasoning",
     "Sweet Aroma", "Sweet Remains", "Sugarfade", "Spicefield",
-    // Light
     "Blinding Lights", "Flare", "Glow Up", "Hope Beacon", "Purge",
-    // Crystal
     "Crystal Armor", "Crystal Wall", "Flaunt", "Sparkling Finish",
-    // Metal
     "Chain Imprisonment", "Scissor Guard", "Sharpen",
-    // Spirit
     "Befuddlement", "Consume Treasure", "Intangible", "Jealousy", "Misery Dance", "Murmur", "Sob",
     "Healing Pumpkin", "Curse",
-    // Ice
     "Absolute Zero", "Ice Prison", "Icy Floor", "Icy Veil", "Royal Ice", "Snow Fort",
-    // Dark
     "Cold Glance", "Darkness Expansion", "Hiss", "Insult", "Mutiny", "Pure Fear", "Revitalize", "Scrutinize",
     "Shadowstep", "Sonata of Darkness", "Taunt", "Worthwhile Sacrifice", "Stage Trick",
-    // Poison
     "Acid Rain", "Bad Odor", "Belch", "Foreign Substance", "Lingering Poison", "Poison Gas", "Poison Spores"
 ]);
 (function() {
@@ -3272,7 +3149,6 @@ const supportMoves = new Set([
         else box.append(make('span', 'none', 'None'));
         return box;
     }
-    // Damage multiplier when attackType hits a Doodle.
     function damageTaken(doodle, trait, attackType) {
         const [primary, secondary] = doodle.type.toLowerCase().split('/');
         const base = defensiveTypeChart[primary][attackType] * (secondary ? defensiveTypeChart[secondary][attackType] : 1);
@@ -3280,11 +3156,9 @@ const supportMoves = new Set([
     }
     const multiplier = value => ' ' + Number(value.toFixed(2)) + '×';
 
-    // ----- Team analysis -----
     function teamAttacks(team) {
         return team.doodles.flatMap(d => {
             const moves = d.moves.map(name => ({ name, type: getMoveType(name, d.trait, d.name) })).filter(m => m.type);
-            // Until moves are picked, assume attacks of the Doodle's own types.
             if (moves.length) return moves.filter(m => !supportMoves.has(m.name));
             return d.type.toLowerCase().split('/').map(type => ({ name: '', type }));
         });
@@ -3332,7 +3206,6 @@ const supportMoves = new Set([
     const baseUpdateDoodleData = updateDoodleData;
     updateDoodleData = function(...args) { baseUpdateDoodleData(...args); queueAnalysis(); };
 
-    // ----- Dex -----
     let selectedName = '';
     function dexImage(doodle) {
         const img = make('img');
@@ -3347,21 +3220,16 @@ const supportMoves = new Set([
         return box;
     }
     const selected = id => [...byId(id).querySelectorAll('input[value]:checked')].map(i => i.value);
-    // Traits this Doodle can have that change its matchups.
     const knownTraits = doodle => [doodleDefaultTraits[doodle.name] || []].flat().filter(t => traitEffects[t]);
-    // Finds what lets a Doodle pass the Resists and Not weak to filters: '' if its types
-    // are enough, the trait it needs otherwise, or null if it can't pass.
     function matchingTrait(doodle) {
         const resists = selected('dex-resist');
         const notWeak = selected('dex-neutral');
         const signature = doodleAttunements[doodle.name]?.signatureTrait;
         const known = knownTraits(doodle).sort((a, b) => (b === signature) - (a === signature));
         const options = byId('dex-traits').checked ? ['', ...known] : [''];
-        // One trait has to cover every chosen type at once.
         return options.find(trait => resists.every(t => damageTaken(doodle, trait, t) < 1) &&
             notWeak.every(t => damageTaken(doodle, trait, t) <= 1)) ?? null;
     }
-    // Speed filter: 0 is off. A Doodle that changes form counts at its fastest.
     const minSpeed = () => Math.round(byId('dex-speed-min').value);
     const fastestForms = new Map();
     function fastest(doodle) {
@@ -3391,7 +3259,6 @@ const supportMoves = new Set([
         setLabel('dex-exclude', 'Exclude types', excluded);
         setLabel('dex-resist', 'Resists', selected('dex-resist'));
         setLabel('dex-neutral', 'Not weak to', selected('dex-neutral'));
-        // Two types is the most a Doodle can have.
         byId('dex-type').querySelectorAll('input').forEach(i => { i.disabled = types.length >= 2 && !i.checked; });
         const least = minSpeed();
         showSpeed();
@@ -3413,7 +3280,6 @@ const supportMoves = new Set([
         const now = byId('dex-grid').children;
         if (now.length !== cards.length || cards.some((c, i) => c !== now[i])) byId('dex-grid').replaceChildren(...cards);
     }
-    // Cards are made once and reused, so filtering stays quick while the slider moves.
     const dexCards = new Map();
     function dexCard(d) {
         if (dexCards.has(d.name)) return dexCards.get(d.name);
@@ -3459,7 +3325,6 @@ const supportMoves = new Set([
             if (team.doodles.length >= 6) { message.textContent = `${team.name} is full (6/6)`; return; }
             document.querySelector('#doodle-header span:first-child').textContent = doodle.name;
             addDoodleToTeam();
-            // Bring along the trait that made this Doodle match the filters.
             const trait = matchingTrait(doodle);
             const added = team.doodles[team.doodles.length - 1];
             if (trait) added.trait = trait;
@@ -3473,7 +3338,6 @@ const supportMoves = new Set([
         const stats = make('div', 'dex-stats');
         const showStats = () => { stats.innerHTML = '<strong>Base stats</strong>' + baseStatsHtml(shown); };
         let shown = { ...doodle };
-        // With the Speed filter on, open the form that matched it.
         if (minSpeed() && fastest(doodle).form) shown.form = fastest(doodle).form;
         shown.image = formImage(shown);
         showStats();
@@ -3494,7 +3358,6 @@ const supportMoves = new Set([
         about.append(add, message);
         root.replaceChildren(about, info, stats);
         root.hidden = false;
-        // Keep clear of the menu, which is taller on phones.
         const top = document.querySelector('nav').offsetHeight + 14, box = root.getBoundingClientRect();
         root.style.scrollMarginTop = top + 'px';
         if (box.top < top || box.bottom > innerHeight) root.scrollIntoView({ block: 'start' });
@@ -3509,12 +3372,10 @@ const supportMoves = new Set([
             return label;
         }));
         byId(id).addEventListener('change', renderDex);
-        // Open toward whichever side has room.
         byId(id).addEventListener('toggle', () => {
             byId(id).classList.toggle('align-right', byId(id).getBoundingClientRect().left + 290 > document.documentElement.clientWidth);
         });
     });
-    // The slider itself moves at once; the cards redraw at most once per frame, and only for a new number.
     let speedFrame = 0, speedShown = 0;
     byId('dex-speed-min').addEventListener('input', () => {
         showSpeed();
@@ -3523,7 +3384,6 @@ const supportMoves = new Set([
         cancelAnimationFrame(speedFrame);
         speedFrame = requestAnimationFrame(renderDex);
     });
-    // Clicking the "or above" text swaps it for a box to type in.
     const speedText = byId('dex-speed-text'), speedType = byId('dex-speed-type');
     speedText.addEventListener('click', () => {
         speedType.value = minSpeed() || '';
@@ -3534,7 +3394,6 @@ const supportMoves = new Set([
     });
     speedType.addEventListener('input', () => {
         speedType.value = speedType.value.replace(/\D/g, '');
-        // The slider keeps the number within its own range.
         byId('dex-speed-min').value = Number(speedType.value);
         byId('dex-speed-min').dispatchEvent(new Event('input'));
     });
@@ -3545,7 +3404,6 @@ const supportMoves = new Set([
         speedType.blur();
         speedText.focus();
     });
-    // The box sits centered under its dropdown, moving over only if it would leave the window.
     function placeSpeed() {
         const box = byId('dex-speed').querySelector('.dex-options');
         box.style.setProperty('--shift', '0px');
@@ -3555,7 +3413,6 @@ const supportMoves = new Set([
     }
     byId('dex-speed').addEventListener('toggle', placeSpeed);
     window.addEventListener('resize', () => { if (byId('dex-speed').open) placeSpeed(); });
-    // Resists and Not weak to share one Include Traits setting.
     const traitBoxes = [byId('dex-traits'), byId('dex-traits-neutral')];
     traitBoxes.forEach(box => box.addEventListener('change', () => {
         traitBoxes.forEach(other => { other.checked = box.checked; });
@@ -3566,22 +3423,18 @@ const supportMoves = new Set([
         document.querySelectorAll('.dex-select[open]').forEach(d => { if (!d.contains(e.target)) d.open = false; });
     });
     byId('dex-search').addEventListener('input', renderDex);
-    // Render on open so the latest sprite list is used.
     document.querySelector('[data-page="doodledex"]').addEventListener('click', () => {
         byId('dex-speed-min').max = Math.max(1, ...doodles.map(d => fastest(d).speed));
         renderDex();
     });
 })();
 
-// DOODLE STATS: the numbers live in doodle-stats.js. Without that file the page still works, just without stats.
 const baseStats = typeof doodleBaseStats === 'undefined' ? {} : doodleBaseStats;
 const gearStats = typeof equipmentStats === 'undefined' ? {} : equipmentStats;
-// Names match the Stat Bonus options; short names are for the hover preview and the Dex.
 const statNames = ['Health', 'Attack', 'Defense', 'Magic Attack', 'Magic Defense', 'Speed'];
 const statShortNames = ['HP', 'Attack', 'Defense', 'M. Atk', 'M. Def', 'Speed'];
 const DEFAULT_LEVEL = 100, DEFAULT_STARS = 6;
 const genders = ['Male', 'Female'];
-// Some Doodles only come in one gender, or have none. That always wins over a saved choice.
 const genderLists = typeof doodleGenders === 'undefined' ? {} : doodleGenders;
 const lockedGender = name => Object.keys(genderLists).find(g => genderLists[g].includes(name)) || '';
 const genderOf = d => lockedGender(d.name) || d.gender || '';
@@ -3589,19 +3442,15 @@ const clampLevel = value => Math.min(100, Math.max(1, Math.round(Number(value)) 
 const levelOf = d => clampLevel(d.level ?? DEFAULT_LEVEL);
 const starsOf = d => d.stars ?? DEFAULT_STARS;
 
-// Some Doodles change form in battle. The first form listed is the normal one.
 const formStats = typeof doodleForms === 'undefined' ? {} : doodleForms;
 const formsOf = name => Object.keys(formStats[name] || {});
 const formOf = d => formsOf(d.name).includes(d.form) ? d.form : formsOf(d.name)[0] || '';
 const baseStatsOf = d => formStats[d.name]?.[formOf(d)] || baseStats[d.name];
-// Form pictures are named like Monumyst-Narwhal_1.webp. The normal picture stands in until one is uploaded.
 const formImage = d => formOf(d) && repositorySprites.get(assetKey(d.name + formOf(d))) || d.image;
 
-// A full bar is 150, and the color shows how good the stat is.
 const statWidth = value => Math.min(100, Math.max(0, value / 1.5)) + '%';
 const statColor = value => value >= 110 ? '#2f9e5b' : value >= 85 ? '#74b816' : value >= 60 ? '#f59f00' : '#e8590c';
 
-// Base stat bars for the hover preview and the Dex.
 function baseStatsHtml(doodle) {
     const stats = baseStatsOf(doodle);
     if (!stats) return '<div class="stat-card-none">Stats not added yet</div>';
@@ -3609,7 +3458,6 @@ function baseStatsHtml(doodle) {
         `<div class="stat-card-total">Total ${stats.reduce((a, b) => a + b, 0)}</div>`;
 }
 
-// Returns one { base, equip, boosted, final } per stat, or null when base stats aren't known yet.
 function calculateStats(d) {
     const base = baseStatsOf(d);
     if (!base) return null;
@@ -3624,7 +3472,6 @@ function calculateStats(d) {
     });
 }
 
-// Updates the rows in place so the bars slide to their new size.
 function renderStats(index) {
     const root = document.querySelector(`.final-stats[data-doodle="${index}"]`);
     const doodle = teams[currentTeamIndex]?.doodles[index];
@@ -3646,14 +3493,12 @@ function renderStats(index) {
 }
 
 (function() {
-    // ----- Teambuilder card -----
     const baseSetupCustomDropdowns = setupCustomDropdowns;
     setupCustomDropdowns = function(index) {
         baseSetupCustomDropdowns(index);
         const section = document.getElementById(`expand-section-${index}`);
         const level = section?.querySelector('.level-input');
         if (!level) return;
-        // Update while typing, then tidy the box once finished.
         level.addEventListener('input', () => { if (level.value) updateDoodleData(index, 'level', clampLevel(level.value)); });
         level.addEventListener('change', () => {
             level.value = clampLevel(level.value || DEFAULT_LEVEL);
@@ -3670,8 +3515,6 @@ function renderStats(index) {
     const baseUpdateDoodleData = updateDoodleData;
     updateDoodleData = function(index, ...rest) { baseUpdateDoodleData(index, ...rest); renderStats(index); };
 
-    // ----- Team codes: a changed form is part of the name, like Armaratus-Unveiled. The normal form
-    // keeps the plain name, which is also how Doodlepaste finds its picture. -----
     const baseFormatDoodleBlock = formatDoodleBlock;
     formatDoodleBlock = d => baseFormatDoodleBlock(formOf(d) !== (formsOf(d.name)[0] || '') ? { ...d, name: `${d.name}-${formOf(d)}` } : d);
     const baseParseDoodleBlock = parseDoodleBlock;
@@ -3682,7 +3525,6 @@ function renderStats(index) {
             return form ? space + name : all;
         }));
         if (doodle && form) doodle.form = form;
-        // Codes copied before this change kept these on their own line.
         const build = block.match(/^\s*Level: (\d+) \| Stars: ([1-6]) \| Gender: (\w+)(?: \| Form: (\w+))?/m);
         if (doodle && build) {
             doodle.level = clampLevel(build[1]);
@@ -3693,7 +3535,6 @@ function renderStats(index) {
         return doodle;
     };
 
-    // ----- Hover preview: the Doodle picker and Dex cards -----
     const card = document.createElement('div');
     card.className = 'stat-card';
     card.hidden = true;
@@ -3720,12 +3561,10 @@ function renderStats(index) {
         if (shown !== hit.target) {
             shown = hit.target;
             fillCard(hit.doodle);
-            // Hiding first restarts the pop-in animation for each Doodle.
             card.hidden = true;
             void card.offsetWidth;
             card.hidden = false;
         }
-        // Stay beside the pointer and inside the window.
         const flip = e.clientX + 20 + card.offsetWidth > document.documentElement.clientWidth;
         card.style.left = Math.max(8, flip ? e.clientX - 20 - card.offsetWidth : e.clientX + 20) + 'px';
         card.style.top = Math.max(8, Math.min(e.clientY - 30, innerHeight - card.offsetHeight - 8)) + 'px';
