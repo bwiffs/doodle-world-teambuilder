@@ -2272,7 +2272,7 @@ function formatDoodleBlock(d) {
         `${d.name} @ ${held}`,
         `Trait: ${trait}`,
         `Equips: ${helmet}, ${amulet}, ${artifact}`,
-        statsStr,
+        `Stats: ${statsStr}`,
         ...moveLines
     ].join('\n');
 }
@@ -2313,6 +2313,7 @@ function parseDoodleBlock(block) {
     }
 
     let stats = ['', ''];
+    if (lines[idx]) lines[idx] = lines[idx].replace(/^Stats:\s*/i, '');
     if (lines[idx] && (lines[idx].includes('%') || lines[idx] === 'None')) {
         if (lines[idx] !== 'None') {
             const parts = lines[idx].split(',').map(p => p.trim());
