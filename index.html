@@ -1106,7 +1106,7 @@ const helmets = ['None', "Artificer's Beanie", 'Aviator Helmet', 'Bowlcut', 'Can
     'Decorated Hairclip', 'Doodad', 'Drenched Sunhat', 'Eggshell Helmet', 'Epic Shades', 'Feathered Hat',
     'Glummish Cap', 'Head Leaf', 'Horned Headband', 'Magnificent Tophat', 'Marshmellow Fedora',
     'Pale Sunbonnet', 'Scuba Goggles', 'Smoldering Hood', 'Theatre Mask', 'Tinfoil Hat',
-    'Performers Mask', 'Clown Hair'
+    "Performer's Mask", 'Clown Hair'
 ];
 const amulets = ['None', 'Crystal Shard', 'DIY Pin', 'Dark Brooch', 'Dusty Bandana', 'Festive Bow',
     'Geode Pendant', 'Helpful Lantern', 'Juniper Necklace', 'Mini Camera', 'Ornate Necklace', 'Rock Candy',
@@ -1258,6 +1258,8 @@ const doodleImageBase = 'https://raw.githubusercontent.com/bwiffs/doodlepaste/ma
 const renamedDoodles = { 'Banautalis': 'Banautilus', 'Feracoalt': 'Feracoatl', 'Lurkilid': 'Lurkelid', 'Scheemeesh': 'Schemeesh', 'Peaktrice-F': 'Peakatrice-F', 'Peaktrice-M': 'Peakatrice-M' };
 const renamedTraits = { 'Become The Light': 'Ceasing Light', Visicous: 'Vicious' };
 const currentTrait = trait => renamedTraits[trait] || trait;
+const renamedEquips = { 'Performers Mask': "Performer's Mask" };
+const currentEquip = item => renamedEquips[item] || item;
 const currentName = name => renamedDoodles[name] || name;
 const imageFiles = {"Lilivian":"Lilvian_1.webp","Emperoflame":"Leoperor_1.webp","Snowclowne":"Snowclone_1.webp","Onirijyn":"Onirijyn1.webp"};
 
@@ -1657,7 +1659,7 @@ Zerzura|Water/Air`.split('\n').map(row => {
     return { name, type, image: doodleImage(name) };
 }).sort((a, b) => a.name.localeCompare(b.name));
 
-const MAX_TEAMS = 5;
+const MAX_TEAMS = 10;
 let teams = [];
 let currentTeamIndex = -1;
 let defensiveDoodleCount = 1;
@@ -2303,7 +2305,7 @@ function parseDoodleBlock(block) {
         artifact = 'None';
     if (lines[idx] && lines[idx].includes(',')) {
         const parts = lines[idx].replace(/^(Equips|Equipment):\s*/i, '').split(',').map(p => p.trim());
-        helmet = parts[0] || 'None';
+        helmet = currentEquip(parts[0]) || 'None';
         amulet = parts[1] || 'None';
         artifact = parts[2] || 'None';
         if (helmet === 'None') helmet = '';
@@ -2412,7 +2414,7 @@ function importFromText() {
 const renamedMoves = { 'Consume': 'Consume Treasure', 'Treasure Curse': 'Consume Treasure' };
 function loadTeam(index) {
     if (index < 0 || index >= teams.length) return;
-    teams[index].doodles.forEach(d => { d.name = currentName(d.name); d.trait = currentTrait(d.trait); d.image = doodleImage(d.name); d.moves = d.moves.map(m => renamedMoves[m] || m); });
+    teams[index].doodles.forEach(d => { d.name = currentName(d.name); d.trait = currentTrait(d.trait); if (d.equipment) d.equipment.helmet = currentEquip(d.equipment.helmet); d.image = doodleImage(d.name); d.moves = d.moves.map(m => renamedMoves[m] || m); });
     document.getElementById('team-name').value = teams[index].name;
     renderTeam();
 }

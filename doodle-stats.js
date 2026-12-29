@@ -362,7 +362,7 @@ const equipmentStats = {
     'Feathered Hat': [0, 10, 0, 0, 10, -10], 'Glummish Cap': [8, 0, 0, 8, 0, 0], 'Head Leaf': [0, 0, 0, 0, 0, 10],
     'Horned Headband': [15, -5, 0, 0, 0, 0], 'Magnificent Tophat': [0, 0, 0, 10, 0, 5], 'Marshmellow Fedora': [0, 0, 0, 10, 5, 0],
     'Pale Sunbonnet': [-12, 0, 0, 10, -12, 12], 'Scuba Goggles': [0, 10, -10, 10, 0, 0], 'Smoldering Hood': [-7, 15, 0, 0, 0, 5],
-    'Theatre Mask': [0, 0, 10, 10, 0, -8], 'Tinfoil Hat': [0, 0, 0, 0, 10, 5], 'Performers Mask': [-7, 0, 0, 15, 0, 5],
+    'Theatre Mask': [0, 0, 10, 10, 0, -8], 'Tinfoil Hat': [0, 0, 0, 0, 10, 5], "Performer's Mask": [-7, 0, 0, 15, 0, 5],
     'Clown Hair': [4, 4, 4, 4, 4, 4],
     // Amulets
     'Crystal Shard': [0, 0, 0, 10, 15, 0], 'DIY Pin': [0, 7, 0, 7, -7, 5], 'Dark Brooch': [0, 0, 0, 12, 0, 0],
